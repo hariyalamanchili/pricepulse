@@ -1,0 +1,17 @@
+apiVersion: dataflow.cnrm.cloud.google.com/v1beta1
+kind: DataflowJob
+metadata:
+  name: pricepulse-processing
+spec:
+  projectRef:
+    external: "PROJECT_ID"
+  templateGcsPath: "gs://dataflow-templates-us-central1/latest/PubSub_to_BigQuery"
+  zone: "us-central1-a"
+  maxWorkers: 10
+  parameters:
+    inputTopic: "projects/PROJECT_ID/topics/price-data"
+    outputTableSpec: "PROJECT_ID:price_data.raw_price_data"
+    outputDeadletterTable: "PROJECT_ID:price_data.deadletter"
+  serviceAccountEmail: "dataflow-service-account@PROJECT_ID.iam.gserviceaccount.com"
+  network: "default"
+  subnetwork: "regions/us-central1/subnetworks/default"
